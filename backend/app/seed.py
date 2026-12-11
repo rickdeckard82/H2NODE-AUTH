@@ -19,6 +19,7 @@ from app.models import (
     SystemUser,
     VendorKind,
 )
+from app.models.manufacturer import AaaProtocol
 from app.schemas.lgpd import DEFAULT_DPO_EMAIL, DEFAULT_ORG_NAME
 from app.services import radius_sync
 
@@ -32,6 +33,7 @@ MANUFACTURERS = [
     ("a10", "A10 Networks", VendorKind.a10, 22610),
     ("zte", "ZTE", VendorKind.zte, 3902),
     ("dell", "Dell", VendorKind.dell, 674),
+    ("fiberhome", "FiberHome", VendorKind.fiberhome, 5875),
 ]
 
 # perfil -> descrição, {vendor_kind (slug) -> (attribute, value)}
@@ -92,6 +94,8 @@ def seed_manufacturers(db: Session) -> dict[str, Manufacturer]:
             m = Manufacturer(
                 name=name, display_name=display, vendor_kind=kind, radius_vendor_id=vendor_id
             )
+            if kind == VendorKind.fiberhome:  # aqui só fala TACACS+
+                m.aaa_protocol = AaaProtocol.tacacs
             db.add(m)
             existing[name] = m
     db.flush()

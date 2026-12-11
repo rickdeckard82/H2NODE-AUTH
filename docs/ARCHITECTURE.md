@@ -30,9 +30,9 @@ host para receber os pacotes dos equipamentos) chegam até ele.
   Senha em **Argon2id**.
 - **`app_manufacturer`** — cadastro de fabricantes (CRUD na página "Fabricantes").
   Campos: `name` (slug), `display_name`, `vendor_kind` (`huawei|juniper|datacom|
-  mikrotik|a10|zte|dell|generic` — controla a tradução de VSA; `zte` e `dell` hoje
+  mikrotik|a10|zte|dell|fiberhome|generic` — controla a tradução de VSA; `zte`, `dell` e `fiberhome` hoje
   não têm VSA mapeado, só TACACS+), `radius_vendor_id`, `radius_secret_enc` (**segredo RADIUS
-  padrão**, Fernet), `notes`. O seed cria os 7 comuns como ponto de partida
+  padrão**, Fernet), `notes`. O seed cria os 8 comuns como ponto de partida
   (editáveis/removíveis, sem segredo).
 - **`app_privilege_profile`** + **`app_privilege_profile_attr`** — perfil abstrato e o
   mapeamento *(fabricante, atributo, op, valor)*. Fonte de verdade que gera as linhas

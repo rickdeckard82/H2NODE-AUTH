@@ -8,6 +8,8 @@ A fonte exibida no painel (menu lateral → clicar na versão) é
 
 ### Adicionado
 
+- Fabricante **FiberHome** (OLTs série 5000/6000) via TACACS+. Veja
+  [docs/device-config/fiberhome.md](docs/device-config/fiberhome.md).
 - Perfil de privilégio, TACACS+: **Nível de enable** (separado do priv-lvl; vazio =
   igual ao priv-lvl, `0` = sem enable) e **Comandos permitidos** (regex por linha,
   casada com o comando e os argumentos; vazio = tudo permitido). Perfis existentes não

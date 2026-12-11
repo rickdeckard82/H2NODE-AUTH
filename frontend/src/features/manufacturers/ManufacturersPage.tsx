@@ -46,6 +46,7 @@ const KIND_HINT: Record<VendorKind, string> = {
   a10: "envia A10-Admin-Privilege",
   zte: "sem VSA definido — use TACACS+ (priv-lvl + AV pairs do perfil)",
   dell: "sem VSA definido — use TACACS+ (priv-lvl + AV pairs do perfil)",
+  fiberhome: "sem VSA definido — use TACACS+ (priv-lvl + AV pairs do perfil)",
   generic: "não filtra VSA — envia todos os atributos do perfil",
 };
 

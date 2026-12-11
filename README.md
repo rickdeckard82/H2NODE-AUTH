@@ -10,7 +10,7 @@ executou. Desligou alguém da equipe? Desative o usuário no painel e o acesso c
 todos os equipamentos de uma vez.
 
 Serve para qualquer provedor ou empresa com equipamentos de rede (Huawei, Juniper,
-Datacom, MikroTik, A10, ZTE, Dell e outros que falem RADIUS ou TACACS+). Roda em
+Datacom, MikroTik, A10, ZTE, Dell, FiberHome e outros que falem RADIUS ou TACACS+). Roda em
 um único servidor Linux com Docker.
 
 Sistema AAA completo para **login administrativo em equipamentos de rede** via
@@ -199,6 +199,7 @@ TACACS+ `49` tcp) com o segredo/chave cadastrado no painel:
 | A10 Networks (ACOS / Thunder CGN) | RADIUS ou TACACS+ | [docs/device-config/a10.md](docs/device-config/a10.md) |
 | ZTE (OLTs Titan C6xx) | TACACS+ | [docs/device-config/zte.md](docs/device-config/zte.md) |
 | Dell EMC Networking (N-Series) | TACACS+ | [docs/device-config/dell.md](docs/device-config/dell.md) |
+| FiberHome (OLTs série 5000/6000) | TACACS+ | [docs/device-config/fiberhome.md](docs/device-config/fiberhome.md) |
 
 ## Documentação
 

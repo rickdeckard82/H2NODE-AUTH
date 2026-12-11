@@ -143,6 +143,15 @@ def test_dell_manufacturer_seeded(auth_client, seeded):
     assert rows == []
 
 
+def test_fiberhome_manufacturer_seeded_as_tacacs(auth_client, seeded):
+    from app.models import Manufacturer
+
+    m = seeded.query(Manufacturer).filter_by(name="fiberhome").one()
+    assert m.vendor_kind.value == "fiberhome"
+    assert m.radius_vendor_id == 5875
+    assert m.aaa_protocol.value == "tacacs"
+
+
 def test_auth_group_crud_and_user_assignment(auth_client, seeded):
     from app.models import AuthGroupCidr
 
