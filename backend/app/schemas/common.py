@@ -1,9 +1,7 @@
 from datetime import UTC, datetime
-from typing import Annotated, Generic, TypeVar
+from typing import Annotated
 
 from pydantic import BaseModel, PlainSerializer
-
-T = TypeVar("T")
 
 
 def _as_utc_iso(dt: datetime | None) -> str | None:
@@ -20,7 +18,7 @@ def _as_utc_iso(dt: datetime | None) -> str | None:
 UtcDatetime = Annotated[datetime, PlainSerializer(_as_utc_iso, return_type=str)]
 
 
-class Page(BaseModel, Generic[T]):
+class Page[T](BaseModel):
     items: list[T]
     total: int
     page: int

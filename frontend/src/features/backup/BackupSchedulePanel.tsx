@@ -150,8 +150,8 @@ export default function BackupSchedulePanel() {
             <dd
               className={
                 cfg.last_status === "error"
-                  ? "break-words text-rose-700 dark:text-rose-400"
-                  : "break-words"
+                  ? "wrap-break-word text-rose-700 dark:text-rose-400"
+                  : "wrap-break-word"
               }
             >
               {cfg.last_message}

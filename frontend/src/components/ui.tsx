@@ -156,7 +156,7 @@ export function Modal({
   // (ex.: a sidebar, que usa translate-x para a gaveta mobile).
   return createPortal(
     <div
-      className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 backdrop-blur-sm dark:bg-black/60 sm:p-10"
+      className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 backdrop-blur-xs dark:bg-black/60 sm:p-10"
       onClick={onClose}
     >
       <div

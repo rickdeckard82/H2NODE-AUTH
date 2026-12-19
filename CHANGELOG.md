@@ -18,6 +18,22 @@ A fonte exibida no painel (menu lateral → clicar na versão) é
   agentes de monitoramento em switches Dell OS6. Veja
   [docs/device-config/dell.md](docs/device-config/dell.md).
 
+### Alterado
+
+- Dependências do backend e do frontend atualizadas (React 19, Vite 8, Tailwind CSS 4,
+  SQLAlchemy 2.1, gunicorn 27, redis-py 8, cryptography 51). O painel passa a exigir
+  Chrome 111+, Safari 16.4+ ou Firefox 128+.
+
+### Removido
+
+- `zod` e `react-hook-form`, que não eram usados.
+
+### Segurança
+
+- Corrigidas as vulnerabilidades conhecidas das dependências npm, entre elas
+  CVE-2026-140097 (servidor de desenvolvimento do Vite) e CVE-2026-139995/139996
+  (React Router).
+
 ## [1.2.0] — 2026-11-20
 
 ### Adicionado

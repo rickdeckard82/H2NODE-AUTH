@@ -38,19 +38,14 @@ export function DonutChart({
   const circ = 2 * Math.PI * r;
   const gap = data.length > 1 ? 1.6 : 0;
 
-  let acc = 0;
-  const segs = data.map((d, i) => {
-    const len = total ? (d.value / total) * circ : 0;
-    const seg = {
-      ...d,
-      color: CHART_COLORS[i % CHART_COLORS.length],
-      len,
-      offset: acc,
-      pct: total ? d.value / total : 0,
-    };
-    acc += len;
-    return seg;
-  });
+  const lens = data.map((d) => (total ? (d.value / total) * circ : 0));
+  const segs = data.map((d, i) => ({
+    ...d,
+    color: CHART_COLORS[i % CHART_COLORS.length],
+    len: lens[i],
+    offset: lens.slice(0, i).reduce((a, b) => a + b, 0),
+    pct: total ? d.value / total : 0,
+  }));
 
   return (
     <div className="flex flex-col items-center gap-5 sm:flex-row">
@@ -258,7 +253,7 @@ export function AuthTrendChart({ data }: { data: DailyPoint[] }) {
                 {dayTotal || " "}
               </span>
               <div
-                className="flex w-full max-w-[44px] flex-col-reverse overflow-hidden rounded-md bg-slate-100 ring-1 ring-inset ring-black/[0.03] transition-all dark:bg-slate-800 dark:ring-white/5"
+                className="flex w-full max-w-[44px] flex-col-reverse overflow-hidden rounded-md bg-slate-100 ring-1 ring-inset ring-black/3 transition-all dark:bg-slate-800 dark:ring-white/5"
                 style={{ height: `${Math.max((dayTotal / max) * 100, 2)}%` }}
                 title={`${dayLabel(d.date, lang)} — ${d.accepts} / ${d.rejects}`}
               >

@@ -94,7 +94,7 @@ function Stat({
   return (
     <Card className="relative overflow-hidden">
       <span className={`absolute inset-x-0 top-0 h-1 ${accent}`} />
-      <span className="block min-h-[2rem] text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+      <span className="block min-h-8 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         {label}
       </span>
       <div className="mt-1 flex items-baseline gap-2">

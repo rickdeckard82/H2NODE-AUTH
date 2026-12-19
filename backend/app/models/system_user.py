@@ -9,7 +9,7 @@ from app.models.mfa_recovery_code import MfaRecoveryCode
 from app.models.mfa_trusted_device import MfaTrustedDevice
 
 
-class SystemRole(str, enum.Enum):
+class SystemRole(enum.StrEnum):
     superadmin = "superadmin"  # tudo, inclusive gerenciar usuários do painel
     admin = "admin"            # gere usuários de auth, equipamentos e perfis
     operator = "operator"      # cadastra usuários de auth; leitura de equipamentos

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.models.base import Base, TimestampMixin
 
 
-class VendorKind(str, enum.Enum):
+class VendorKind(enum.StrEnum):
     """Família do fabricante — define como o FreeRADIUS traduz o perfil em VSA."""
 
     huawei = "huawei"
@@ -20,7 +20,7 @@ class VendorKind(str, enum.Enum):
     generic = "generic"  # não filtra VSA (equipamento ignora atributos alheios)
 
 
-class AaaProtocol(str, enum.Enum):
+class AaaProtocol(enum.StrEnum):
     """Protocolo AAA do equipamento. MikroTik só fala RADIUS."""
 
     radius = "radius"

@@ -139,7 +139,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <button
           type="button"
           aria-label={t("Fechar menu")}
-          className="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-xs lg:hidden"
           onClick={() => setOpen(false)}
         />
       )}
@@ -272,7 +272,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="relative flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <svg
-              className="animate-wave-drift absolute bottom-0 left-0 h-16 w-[200%] text-brand-600/[0.10] dark:text-brand-400/[0.12]"
+              className="animate-wave-drift absolute bottom-0 left-0 h-16 w-[200%] text-brand-600/10 dark:text-brand-400/12"
               style={{ animationDuration: "26s" }}
               viewBox="0 0 2880 120"
               preserveAspectRatio="none"
@@ -281,7 +281,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <path d="M0,55 C240,75 480,35 720,55 C960,75 1200,35 1440,55 C1680,75 1920,35 2160,55 C2400,75 2640,35 2880,55 L2880,120 L0,120 Z" />
             </svg>
             <svg
-              className="animate-wave-drift absolute bottom-0 left-0 h-12 w-[200%] text-brand-500/[0.08] dark:text-brand-300/[0.08]"
+              className="animate-wave-drift absolute bottom-0 left-0 h-12 w-[200%] text-brand-500/8 dark:text-brand-300/8"
               style={{ animationDuration: "38s", animationDirection: "reverse" }}
               viewBox="0 0 2880 120"
               preserveAspectRatio="none"
@@ -385,7 +385,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <svg
-              className="animate-wave-drift absolute bottom-0 left-0 h-16 w-[200%] text-brand-600/[0.10] dark:text-brand-400/[0.12]"
+              className="animate-wave-drift absolute bottom-0 left-0 h-16 w-[200%] text-brand-600/10 dark:text-brand-400/12"
               style={{ animationDuration: "26s" }}
               viewBox="0 0 2880 120"
               preserveAspectRatio="none"
@@ -394,7 +394,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <path d="M0,55 C240,75 480,35 720,55 C960,75 1200,35 1440,55 C1680,75 1920,35 2160,55 C2400,75 2640,35 2880,55 L2880,120 L0,120 Z" />
             </svg>
             <svg
-              className="animate-wave-drift absolute bottom-0 left-0 h-12 w-[200%] text-brand-500/[0.08] dark:text-brand-300/[0.08]"
+              className="animate-wave-drift absolute bottom-0 left-0 h-12 w-[200%] text-brand-500/8 dark:text-brand-300/8"
               style={{ animationDuration: "38s", animationDirection: "reverse" }}
               viewBox="0 0 2880 120"
               preserveAspectRatio="none"

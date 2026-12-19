@@ -59,7 +59,7 @@ export default function LoginPage() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-slate-100 dark:bg-slate-950">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <svg
-          className="animate-wave-drift absolute bottom-0 left-0 h-56 w-[200%] text-brand-600/[0.10] dark:text-brand-400/[0.12]"
+          className="animate-wave-drift absolute bottom-0 left-0 h-56 w-[200%] text-brand-600/10 dark:text-brand-400/12"
           style={{ animationDuration: "26s" }}
           viewBox="0 0 2880 320"
           preserveAspectRatio="none"
@@ -68,7 +68,7 @@ export default function LoginPage() {
           <path d="M0,160 C240,220 480,100 720,160 C960,220 1200,100 1440,160 C1680,220 1920,100 2160,160 C2400,220 2640,100 2880,160 L2880,320 L0,320 Z" />
         </svg>
         <svg
-          className="animate-wave-drift absolute bottom-0 left-0 h-40 w-[200%] text-brand-500/[0.08] dark:text-brand-300/[0.08]"
+          className="animate-wave-drift absolute bottom-0 left-0 h-40 w-[200%] text-brand-500/8 dark:text-brand-300/8"
           style={{ animationDuration: "38s", animationDirection: "reverse" }}
           viewBox="0 0 2880 320"
           preserveAspectRatio="none"
@@ -77,7 +77,7 @@ export default function LoginPage() {
           <path d="M0,180 C240,120 480,240 720,180 C960,120 1200,240 1440,180 C1680,120 1920,240 2160,180 C2400,120 2640,240 2880,180 L2880,320 L0,320 Z" />
         </svg>
         <svg
-          className="animate-wave-drift absolute bottom-0 left-0 h-72 w-[200%] text-brand-700/[0.06] dark:text-brand-200/[0.06]"
+          className="animate-wave-drift absolute bottom-0 left-0 h-72 w-[200%] text-brand-700/6 dark:text-brand-200/6"
           style={{ animationDuration: "32s" }}
           viewBox="0 0 2880 320"
           preserveAspectRatio="none"

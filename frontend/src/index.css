@@ -1,89 +1,123 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  /* deixa o navegador escolher; form controls / scrollbars acompanham */
-  color-scheme: light dark;
+@theme {
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #b6d6ff;
+  --color-brand-300: #86b9ff;
+  --color-brand-400: #4f92ff;
+  --color-brand-500: #2b6cf6;
+  --color-brand-600: #1a4fd8;
+  --color-brand-700: #173fae;
+  --color-brand-800: #183889;
+  --color-brand-900: #18306e;
 }
 
-body {
-  @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
-}
-
-/* Barra de rolagem fina e discreta (Firefox + Chromium). */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(203 213 225) transparent; /* slate-300 */
-}
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-  background-color: rgb(203 213 225); /* slate-300 */
-}
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(148 163 184); /* slate-400 */
-}
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-@media (prefers-color-scheme: dark) {
-  * {
-    scrollbar-color: rgb(51 65 85) transparent; /* slate-700 */
+/* Padrões do Tailwind 3 que a v4 mudou e as telas ainda esperam. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
-  ::-webkit-scrollbar-thumb {
-    background-color: rgb(51 65 85); /* slate-700 */
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(71 85 105); /* slate-600 */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-@layer components {
-  .card {
-    @apply rounded-xl border border-slate-200 bg-white shadow-sm
+@utility card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-xs
       dark:border-slate-800 dark:bg-slate-900 dark:shadow-none;
-  }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
-      transition disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
+      transition disabled:cursor-not-allowed disabled:opacity-50 focus:outline-hidden
       focus:ring-2 focus:ring-brand-400 focus:ring-offset-1
       dark:focus:ring-offset-slate-900;
-  }
-  .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400;
-  }
-  .btn-ghost {
-    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50
+}
+
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400;
+}
+
+@utility btn-ghost {
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50
       dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
-  }
-  .btn-danger {
-    @apply btn bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500;
-  }
-  .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
-      placeholder:text-slate-400 focus:border-brand-400 focus:outline-none
+}
+
+@utility btn-danger {
+  @apply btn bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500;
+}
+
+@utility input {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
+      placeholder:text-slate-400 focus:border-brand-400 focus:outline-hidden
       focus:ring-2 focus:ring-brand-100
       dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
       dark:placeholder:text-slate-500 dark:focus:ring-brand-500/30;
-  }
-  .label {
-    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
-  }
-  .th {
-    @apply whitespace-nowrap px-3 py-2 text-left text-xs font-semibold uppercase
+}
+
+@utility label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
+}
+
+@utility th {
+  @apply whitespace-nowrap px-3 py-2 text-left text-xs font-semibold uppercase
       tracking-wide text-slate-500 dark:text-slate-400;
+}
+
+@utility td {
+  @apply whitespace-nowrap px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200;
+}
+
+@layer base {
+  :root {
+    /* deixa o navegador escolher; form controls / scrollbars acompanham */
+    color-scheme: light dark;
   }
-  .td {
-    @apply whitespace-nowrap px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200;
+
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  /* Barra de rolagem fina e discreta (Firefox + Chromium). */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) transparent; /* slate-300 */
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    background-color: rgb(203 213 225); /* slate-300 */
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(148 163 184); /* slate-400 */
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  @media (prefers-color-scheme: dark) {
+    * {
+      scrollbar-color: rgb(51 65 85) transparent; /* slate-700 */
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: rgb(51 65 85); /* slate-700 */
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: rgb(71 85 105); /* slate-600 */
+    }
   }
 }
 

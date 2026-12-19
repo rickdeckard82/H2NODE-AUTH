@@ -8,7 +8,7 @@ from app.models.base import Base, TimestampMixin
 from app.models.manufacturer import AaaProtocol, Manufacturer
 
 
-class EquipmentStatus(str, enum.Enum):
+class EquipmentStatus(enum.StrEnum):
     active = "active"
     maintenance = "maintenance"
     disabled = "disabled"

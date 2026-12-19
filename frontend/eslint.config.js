@@ -19,6 +19,8 @@ export default [
       ...reactHooks.configs.recommended.rules,
       // TypeScript já resolve identificadores/globais; no-undef é ruído aqui.
       "no-undef": "off",
+      // Os formulários copiam a resposta da API para o estado local dentro do effect.
+      "react-hooks/set-state-in-effect": "off",
       "@typescript-eslint/no-explicit-any": "warn",
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
